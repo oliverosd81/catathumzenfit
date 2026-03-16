@@ -1,19 +1,171 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
+import { useState, useEffect } from 'react'
 import './App.css'
+import Footer from './Footer'
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [darkMode, setDarkMode] = useState(true);
+
+  useEffect(() => {
+    if (darkMode) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  }, [darkMode]);
 
   return (
-    <>
-      <div className="App">
-        <h1>Catathum Zenfit</h1>
-        <a href="http://easy.trainingym.com/catathumzenfit" target="_blank" rel="noopener noreferrer">Nuestros Planes</a>
+    <div className="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-sans transition-colors duration-300 min-h-screen">
+      
+      <nav className="sticky top-0 z-50 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-slate-200 dark:border-white/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-20">
+            <div className="flex items-center gap-3">
+              <div className="w-12 h-12 bg-primary rounded-full flex items-center justify-center">
+                <span className="material-symbols-outlined text-black font-bold">bolt</span>
+              </div>
+              <span className="font-display text-2xl tracking-wider uppercase">CATATHUM <span className="text-primary">ZENFIT</span></span>
+            </div>
+            <div className="hidden md:flex items-center gap-8">
+              <a className="hover:text-primary transition-colors" href="https://easy.trainingym.com/catathumzenfit/booking/calendar" target='_blank'>Horarios</a>
+              <a className="hover:text-primary transition-colors font-semibold" href="#">Catálogo</a>
+              <a className="hover:text-primary transition-colors" href="#">Packs</a>
+              <button className="bg-primary text-black px-6 py-2 rounded-full font-bold hover:scale-105 transition-transform"><a href='http://easy.trainingym.com/catathumzenfit' target="_blank" rel="noopener noreferrer">ENTRENAR AHORA</a></button>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <header className="relative py-16 px-4 overflow-hidden">
+        <div className="max-w-7xl mx-auto text-center relative z-10">
+          <h1 className="font-display text-6xl md:text-8xl mb-4 tracking-tight uppercase">ZENFIT CLASS <span className="text-primary">CATALOG</span></h1>
+          <p className="max-w-2xl mx-auto text-slate-600 dark:text-slate-400 text-lg">
+            Descubre el pack que se adapta a tu ritmo de vida y energía. In-person or online, we move with you.
+          </p>
+        </div>
+      </header>
+
+      <main className="max-w-7xl mx-auto px-4 pb-24">
+        {/* SECCIÓN PRECIOS CORREGIDA */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-20">
+          <PriceCard title="Day Pass" price="10,00€" sub={`1 Clase colectiva,\nvalidez 30 días hábiles`} color="text-primary" />
+          <PriceCard title="Day Pass Plus +" price="45,00€" sub={`5 clases colectivas,\nvalidez 30 días hábiles`} color="text-accent-purple" />
+          <PriceCard title="Pack Escencial" price="56,40€ / mes" sub={`Acceso a 2 clases colectivas a la semana (8 clases al mes)`} color="text-cyan-400" />
+          <PriceCard title="Pack Evolución" price="66,40€ / mes" sub={`Acceso a 3 clases colectivas a la semana (12 clases al mes)`} color="text-pink-500" />
+          <PriceCard title="Pack Integral" price="76,40€ / mes" sub={`Acceso a 4 clases colectivas a la semana (16 clases al mes)`} color="text-pink-500" />
+          <PriceCard title="Matrícula" price="30,00€" />
+
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
+          <ClassCard 
+            title="ZUMBA" 
+            headerClass="gradient-card-header-power" 
+            icon="celebration"
+            type="Cardio baile latino / fitness coreografiado"
+            intensity="Media - Alta"
+            kcal="400 - 550 KCAL"
+            accentColor="text-accent-pink"
+            barColor="bg-accent-pink"
+            benefits={["Quema de grasa", "Mejora la coordinación", "Aumenta la resistencia cardiovascular", "Entrenamiento divertido y dinámico"]}
+            darkTitle
+          />
+
+          <ClassCard 
+            title="BALANCE" 
+            headerClass="gradient-card-header" 
+            icon="self_improvement"
+            type="Trabajo cuerpo-mente"
+            intensity="Baja - Media"
+            kcal="180 - 300 KCAL"
+            accentColor="text-cyan-400"
+            barColor="bg-cyan-400"
+            benefits={["Mejora la flexibilidad", "Aumenta el equilibrio y la estabilidad", "Reduce el estrés", "Fortalece el core y mejora la postura"]}
+          />
+
+          <ClassCard 
+            title="PULSO X" 
+            headerClass="gradient-card-header-pulso" 
+            icon="flash_on"
+            type="Cardio / entrenamiento aeróbico"
+            intensity="Alta"
+            kcal="450 - 600 KCAL"
+            accentColor="text-orange-500"
+            barColor="bg-orange-500"
+            benefits={["Mejora la resistencia cardiovascular", "Quema alta de calorías", "Coordinación y ritmo", "Tonificación general"]}
+          />
+
+          <ClassCard 
+            title="POWERBAND" 
+            headerClass="gradient-card-header-powerband" 
+            icon="fitness_center"
+            type="Fuerza y resistencia con bandas elásticas"
+            intensity="Media - Alta"
+            kcal="350 - 500 KCAL"
+            accentColor="text-pink-500"
+            barColor="bg-pink-500"
+            benefits={["Tonificación muscular", "Mejora la fuerza funcional", "Trabajo completo del cuerpo", "Bajo impacto para las articulaciones"]}
+            darkTitle={true}
+          />
+        </div>
+      </main>
+
+      <Footer />
+
+      <button 
+        className="fixed bottom-6 right-6 w-12 h-12 bg-white dark:bg-zinc-800 rounded-full shadow-lg border border-slate-200 dark:border-white/10 flex items-center justify-center z-50"
+        onClick={() => setDarkMode(!darkMode)}
+      >
+        <span className="material-symbols-outlined">{darkMode ? 'light_mode' : 'dark_mode'}</span>
+      </button>
+    </div>
+  )
+}
+
+function PriceCard({title, price, sub, color}) {
+  return (
+    <div className="bg-white dark:bg-zinc-900/50 p-6 rounded-2xl border border-slate-200 dark:border-white/5 text-center">
+      <div className={`text-[10px] uppercase tracking-widest ${color} mb-2 font-bold`}>{title}</div>
+      <div className="text-3xl font-display mb-1">{price}</div>
+      <div className="text-sm text-slate-500 whitespace-pre-line">{sub}</div>
+    </div>
+  )
+}
+
+function ClassCard({title, headerClass, icon, type, intensity, kcal, accentColor, barColor, benefits, darkTitle}) {
+  return (
+    <div className="bg-white dark:bg-zinc-900 rounded-3xl overflow-hidden border border-slate-200 dark:border-white/10 shadow-xl">
+      <div className={`${headerClass} p-10 text-center relative`}>
+        <h2 className={`font-display text-5xl ${darkTitle ? 'text-white' : 'text-black'}`}>{title}</h2>
+        <span className="material-symbols-outlined absolute right-4 bottom-4 text-6xl opacity-20 text-white">{icon}</span>
       </div>
-    </>
+      <div className="p-8">
+        <div className="grid grid-cols-3 gap-4 mb-8 text-center border-b border-white/5 pb-8">
+          <div><p className="text-[10px] uppercase text-slate-500">Tipo</p><p className="font-bold text-sm">{type}</p></div>
+          <div><p className="text-[10px] uppercase text-slate-500">Intensidad</p><p className="font-bold text-sm">{intensity}</p></div>
+          <div><p className="text-[10px] uppercase text-slate-500">KCAL</p><p className="font-bold text-sm">{kcal}</p></div>
+        </div>
+        <div className="space-y-4 mb-10">
+          <h3 className="font-display text-2xl flex items-center gap-2">
+            <span className={`w-1 h-6 ${barColor}`}></span> BENEFICIOS
+          </h3>
+          <ul className="space-y-3">
+            {benefits.map((b, i) => (
+              <li key={i} className="flex items-center gap-3">
+                <span className={`material-symbols-outlined ${accentColor}`}>check_circle</span>
+                <span className="text-slate-300">{b}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="grid grid-cols-2 gap-4">
+          <a href="https://easy.trainingym.com/catathumzenfit/register" className={`${barColor} text-black font-bold py-4 rounded-xl block text-center`}>IN-PERSON</a>
+          <div className="relative">
+            <button className="bg-white/10 text-white font-bold py-4 rounded-xl w-full">ONLINE</button>
+            <span className="absolute -top-2 -right-2 bg-amber-400 text-black text-[10px] font-bold px-2 py-1 rounded-full">MUY PRONTO</span>
+          </div>
+        </div>
+      </div>
+    </div>
   )
 }
 
