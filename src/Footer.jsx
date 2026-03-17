@@ -7,8 +7,8 @@ export default function Footer() {
           {/* Brand */}
           <div>
             <div className="flex items-center gap-2 mb-4">
-              <div className="w-10 h-10 bg-primary rounded-full flex items-center justify-center">
-                <span className="material-symbols-outlined text-black font-bold">bolt</span>
+              <div className="w-16 h-16 rounded-full flex items-center justify-center">
+                <img src="/logo_1_catathumzenfit.svg" alt="Catathum Zenfit" className="w-16 h-16" />
               </div>
               <span className="font-display text-xl tracking-wider uppercase text-white">CATATHUM <span className="text-primary">ZENFIT</span></span>
             </div>
@@ -42,7 +42,7 @@ export default function Footer() {
             <h3 className="text-white font-bold mb-4 text-sm uppercase tracking-wider">Contacto</h3>
             <ul className="space-y-2">
               <li><a href="mailto:info@catathumzenfit.com" className="text-slate-400 hover:text-primary transition-colors text-sm">info@catathumzenfit.com</a></li>
-              <li><a href="tel:+34" className="text-slate-400 hover:text-primary transition-colors text-sm">+34 681 12 57 67</a></li>
+              <li><a href="tel:+34681125767" className="text-slate-400 hover:text-primary transition-colors text-sm">+34 681 12 57 67</a></li>
               <li className="text-slate-400 text-sm">Carrer de Coll i Pujol, 143, 08917 Badalona, Barcelona</li>
             </ul>
           </div>
@@ -54,14 +54,14 @@ export default function Footer() {
           <div className="flex flex-col md:flex-row justify-between items-center">
             <p className="text-slate-500 text-sm">© 2026 CATATHUM ZENFIT. Todos los derechos reservados.</p>
             <div className="flex gap-4 mt-4 md:mt-0">
-              <a href="#" className="text-slate-400 hover:text-primary transition-colors">
-                <span className="material-symbols-outlined text-xl">instagram</span>
+              <a href="https://www.instagram.com/catathumzenfit/" className="text-slate-400 hover:text-primary transition-colors" target="_blank" rel="noopener noreferrer">
+                <i className="fab fa-instagram text-xl"></i>
               </a>
-              <a href="#" className="text-slate-400 hover:text-primary transition-colors">
-                <span className="material-symbols-outlined text-xl">facebook</span>
+              <a href="https://www.tiktok.com/@catathumzenfit" className="text-slate-400 hover:text-primary transition-colors" target="_blank" rel="noopener noreferrer">
+                <i className="fab fa-tiktok text-xl"></i>
               </a>
-              <a href="#" className="text-slate-400 hover:text-primary transition-colors">
-                <span className="material-symbols-outlined text-xl">youtube</span>
+              <a href="https://www.youtube.com/@CATATHUMZENFIT" className="text-slate-400 hover:text-primary transition-colors" target="_blank" rel="noopener noreferrer">
+                <i className="fab fa-youtube text-xl"></i>
               </a>
             </div>
           </div>

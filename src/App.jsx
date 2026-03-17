@@ -20,8 +20,8 @@ function App() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-20">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 bg-primary rounded-full flex items-center justify-center">
-                <span className="material-symbols-outlined text-black font-bold">bolt</span>
+              <div className="w-24 h-24 flex items-center justify-center">
+                <img src="/logo_1_catathumzenfit.svg" alt="Catathum Zenfit" className="w-24 h-24" />
               </div>
               <span className="font-display text-2xl tracking-wider uppercase">CATATHUM <span className="text-primary">ZENFIT</span></span>
             </div>
