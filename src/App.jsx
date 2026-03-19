@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import './App.css'
 import Footer from './Footer'
 
@@ -6,6 +6,7 @@ function App() {
   const [darkMode, setDarkMode] = useState(true);
   const [isVertical, setIsVertical] = useState(window.innerWidth <= 768 || window.innerHeight > window.innerWidth);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const videoRef = useRef(null);
 
   useEffect(() => {
     if (darkMode) {
@@ -29,6 +30,34 @@ function App() {
       window.removeEventListener('orientationchange', handleResize);
     };
   }, []);
+
+  // Intenta reproducir el video automáticamente
+  useEffect(() => {
+    const playVideo = () => {
+      if (videoRef.current) {
+        const playPromise = videoRef.current.play();
+        if (playPromise !== undefined) {
+          playPromise.catch(error => {
+            console.warn('Autoplay fue bloqueado. El video se reproducirá cuando interactúes con la página.', error);
+          });
+        }
+      }
+    };
+
+    // Intenta reproducir después de que el video esté listo
+    if (videoRef.current) {
+      videoRef.current.addEventListener('loadedmetadata', playVideo);
+    }
+
+    // Intenta reproducir también al cambiar el modo vertical/horizontal
+    playVideo();
+
+    return () => {
+      if (videoRef.current) {
+        videoRef.current.removeEventListener('loadedmetadata', playVideo);
+      }
+    };
+  }, [isVertical]);
 
   return (
     <div className="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-sans transition-colors duration-300 min-h-screen">
@@ -79,11 +108,13 @@ function App() {
       {/* HERO SECTION */}
       <header className={`relative py-16 px-4 overflow-hidden flex items-center justify-center ${isVertical ? 'min-h-[70vh]' : 'min-h-96'}`}>
         <video 
+          ref={videoRef}
           autoPlay 
           muted 
           loop 
           playsInline
           className="absolute inset-0 w-full h-full object-cover"
+          preload="metadata"
         >
           <source 
             src={isVertical ? "/hero_vertical.webm" : "/hero_horizontal.webm"} 
