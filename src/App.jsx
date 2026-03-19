@@ -74,7 +74,7 @@ function App() {
         </div>
       </header>
 
-      <main className="max-w-7xl mx-auto px-4 pb-24">
+      <main className="max-w-7xl mx-auto px-4 pb-24 mt-16">
         {/* SECCIÓN PRECIOS CORREGIDA */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-20">
           <PriceCard title="Day Pass" price="10,00€" sub={`1 Clase colectiva,\nvalidez 30 días hábiles`} color="text-primary" />
