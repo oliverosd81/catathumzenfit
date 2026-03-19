@@ -1,12 +1,19 @@
 import { useState, useEffect, useRef } from 'react'
+import { useTranslation } from 'react-i18next'
 import './App.css'
 import Footer from './Footer'
 
 function App() {
+  const { t, i18n } = useTranslation();
   const [darkMode, setDarkMode] = useState(true);
   const [isVertical, setIsVertical] = useState(window.innerWidth <= 768 || window.innerHeight > window.innerWidth);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const videoRef = useRef(null);
+
+  const changeLanguage = (lang) => {
+    i18n.changeLanguage(lang);
+    localStorage.setItem('language', lang);
+  };
 
   useEffect(() => {
     if (darkMode) {
@@ -69,15 +76,19 @@ function App() {
               <div className="w-24 h-24 flex items-center justify-center">
                 <img src="/logo_1_catathumzenfit.svg" alt="Catathum Zenfit" className="w-24 h-24" />
               </div>
-              <span className="font-display text-2xl tracking-wider uppercase">CATATHUM <span className="text-primary">ZENFIT</span></span>
+              <span className="font-display text-2xl tracking-wider uppercase">{t('nav.brand')} <span className="text-primary">{t('nav.brandHighlight')}</span></span>
             </div>
 
             {/* MENU DESKTOP */}
             <div className="hidden md:flex items-center gap-8">
-              <a className="hover:text-primary transition-colors" href="https://easy.trainingym.com/catathumzenfit/booking/calendar" target='_blank'>Horarios</a>
-              <a className="hover:text-primary transition-colors font-semibold" href="#">Catálogo</a>
-              <a className="hover:text-primary transition-colors" href="#">Packs</a>
-              <button className="bg-primary text-black px-6 py-2 rounded-full font-bold hover:scale-105 transition-transform"><a href='http://easy.trainingym.com/catathumzenfit' target="_blank" rel="noopener noreferrer">ENTRENAR AHORA</a></button>
+              <a className="hover:text-primary transition-colors" href="https://easy.trainingym.com/catathumzenfit/booking/calendar" target='_blank'>{t('nav.schedules')}</a>
+              <a className="hover:text-primary transition-colors font-semibold" href="#">{t('nav.catalog')}</a>
+              <a className="hover:text-primary transition-colors" href="#">{t('nav.packs')}</a>
+              <button className="bg-primary text-black px-6 py-2 rounded-full font-bold hover:scale-105 transition-transform"><a href='http://easy.trainingym.com/catathumzenfit' target="_blank" rel="noopener noreferrer">{t('nav.trainNow')}</a></button>
+              <div className="flex gap-2 ml-4 pl-4 border-l border-slate-200 dark:border-white/10">
+                <button onClick={() => changeLanguage('es')} className={`px-3 py-1 rounded font-semibold transition-colors ${i18n.language === 'es' ? 'bg-primary text-black' : 'text-slate-600 dark:text-slate-300 hover:text-primary'}`}>ES</button>
+                <button onClick={() => changeLanguage('en')} className={`px-3 py-1 rounded font-semibold transition-colors ${i18n.language === 'en' ? 'bg-primary text-black' : 'text-slate-600 dark:text-slate-300 hover:text-primary'}`}>EN</button>
+              </div>
             </div>
 
             {/* MENU HAMBURGUESA MOBILE */}
@@ -92,15 +103,19 @@ function App() {
           {/* MENU MOBILE DESPLEGABLE */}
           {mobileMenuOpen && (
             <div className="md:hidden pb-4 border-t border-slate-200 dark:border-white/10">
-              <a className="block py-2 hover:text-primary transition-colors" href="https://easy.trainingym.com/catathumzenfit/booking/calendar" target='_blank'>Horarios</a>
-              <a className="block py-2 hover:text-primary transition-colors font-semibold" href="#">Catálogo</a>
-              <a className="block py-2 hover:text-primary transition-colors" href="#">Packs</a>
+              <a className="block py-2 hover:text-primary transition-colors" href="https://easy.trainingym.com/catathumzenfit/booking/calendar" target='_blank'>{t('nav.schedules')}</a>
+              <a className="block py-2 hover:text-primary transition-colors font-semibold" href="#">{t('nav.catalog')}</a>
+              <a className="block py-2 hover:text-primary transition-colors" href="#">{t('nav.packs')}</a>
+              <div className="flex gap-2 mt-3 pt-3 border-t border-slate-200 dark:border-white/10">
+                <button onClick={() => changeLanguage('es')} className={`px-3 py-1 rounded font-semibold transition-colors ${i18n.language === 'es' ? 'bg-primary text-black' : 'text-slate-600 dark:text-slate-300'}`}>ES</button>
+                <button onClick={() => changeLanguage('en')} className={`px-3 py-1 rounded font-semibold transition-colors ${i18n.language === 'en' ? 'bg-primary text-black' : 'text-slate-600 dark:text-slate-300'}`}>EN</button>
+              </div>
             </div>
           )}
 
           {/* BOTON ENTRENAR AHORA MOBILE */}
           <div className="md:hidden w-full py-4 border-t border-slate-200 dark:border-white/10 flex justify-center">
-            <button className="bg-primary text-black px-8 py-2 rounded-full font-bold hover:scale-105 transition-transform"><a href='http://easy.trainingym.com/catathumzenfit' target="_blank" rel="noopener noreferrer">ENTRENAR AHORA</a></button>
+            <button className="bg-primary text-black px-8 py-2 rounded-full font-bold hover:scale-105 transition-transform"><a href='http://easy.trainingym.com/catathumzenfit' target="_blank" rel="noopener noreferrer">{t('nav.trainNow')}</a></button>
           </div>
         </div>
       </nav>
@@ -123,9 +138,9 @@ function App() {
         </video>
         <div className="absolute inset-0"></div>
         <div className="max-w-7xl mx-auto text-center relative z-10">
-          <h1 className="font-display text-6xl md:text-8xl mb-4 tracking-tight uppercase text-white">ZENFIT CLASS <span className="text-primary">CATALOG</span></h1>
+          <h1 className="font-display text-6xl md:text-8xl mb-4 tracking-tight uppercase text-white">{t('hero.title')} <span className="text-primary">{t('hero.titleHighlight')}</span></h1>
           <p className="max-w-2xl mx-auto text-slate-100 dark:text-slate-200 text-lg">
-            Descubre el pack que se adapta a tu ritmo de vida y energía. In-person or online, we move with you.
+            {t('hero.description')}
           </p>
         </div>
       </header>
@@ -133,64 +148,68 @@ function App() {
       <main className="max-w-7xl mx-auto px-4 pb-24 mt-16">
         {/* SECCIÓN PRECIOS CORREGIDA */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-20">
-          <PriceCard title="Day Pass" price="10,00€" sub={`1 Clase colectiva,\nvalidez 30 días hábiles`} color="text-primary" />
-          <PriceCard title="Day Pass Plus +" price="45,00€" sub={`5 clases colectivas,\nvalidez 30 días hábiles`} color="text-accent-purple" />
-          <PriceCard title="Pack Escencial" price="56,40€ / mes" sub={`Acceso a 2 clases colectivas a la semana (8 clases al mes)`} color="text-cyan-400" />
-          <PriceCard title="Pack Evolución" price="66,40€ / mes" sub={`Acceso a 3 clases colectivas a la semana (12 clases al mes)`} color="text-pink-500" />
-          <PriceCard title="Pack Integral" price="76,40€ / mes" sub={`Acceso a 4 clases colectivas a la semana (16 clases al mes)`} color="text-pink-500" />
-          <PriceCard title="Matrícula" price="30,00€" priceStrike={true} specialOffer="Matrícula gratis por tiempo limitado" />
+          <PriceCard title={t('prices.dayPass')} price="10,00€" sub={t('prices.dayPassSub')} color="text-primary" />
+          <PriceCard title={t('prices.dayPassPlus')} price="45,00€" sub={t('prices.dayPassPlusSub')} color="text-accent-purple" />
+          <PriceCard title={t('prices.essentialPack')} price="56,40€ / mes" sub={t('prices.essentialPackSub')} color="text-cyan-400" />
+          <PriceCard title={t('prices.evolutionPack')} price="66,40€ / mes" sub={t('prices.evolutionPackSub')} color="text-pink-500" />
+          <PriceCard title={t('prices.integralPack')} price="76,40€ / mes" sub={t('prices.integralPackSub')} color="text-pink-500" />
+          <PriceCard title={t('prices.registration')} price={t('prices.registrationPrice')} priceStrike={true} specialOffer={t('prices.registrationFree')} />
 
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
           <ClassCard 
-            title="ZUMBA" 
+            title={t('classes.zumba.title')} 
             headerClass="gradient-card-header-power" 
             icon="celebration"
-            type="Cardio baile latino / fitness coreografiado"
-            intensity="Media - Alta"
-            kcal="400 - 550 KCAL"
+            type={t('classes.zumba.type')}
+            intensity={t('classes.zumba.intensity')}
+            kcal={t('classes.zumba.kcal')}
             accentColor="text-accent-pink"
             barColor="bg-accent-pink"
-            benefits={["Quema de grasa", "Mejora la coordinación", "Aumenta la resistencia cardiovascular", "Entrenamiento divertido y dinámico"]}
+            benefits={t('classes.zumba.benefits', { returnObjects: true })}
             darkTitle
+            t={t}
           />
 
           <ClassCard 
-            title="BALANCE" 
+            title={t('classes.balance.title')} 
             headerClass="gradient-card-header" 
             icon="self_improvement"
-            type="Trabajo cuerpo-mente"
-            intensity="Baja - Media"
-            kcal="180 - 300 KCAL"
+            type={t('classes.balance.type')}
+            intensity={t('classes.balance.intensity')}
+            kcal={t('classes.balance.kcal')}
             accentColor="text-cyan-400"
             barColor="bg-cyan-400"
-            benefits={["Mejora la flexibilidad", "Aumenta el equilibrio y la estabilidad", "Reduce el estrés", "Fortalece el core y mejora la postura"]}
+            benefits={t('classes.balance.benefits', { returnObjects: true })}
+            t={t}
           />
 
           <ClassCard 
-            title="PULSO X" 
+            title={t('classes.pulsoX.title')} 
             headerClass="gradient-card-header-pulso" 
             icon="flash_on"
-            type="Cardio / entrenamiento aeróbico"
-            intensity="Alta"
-            kcal="450 - 600 KCAL"
+            type={t('classes.pulsoX.type')}
+            intensity={t('classes.pulsoX.intensity')}
+            kcal={t('classes.pulsoX.kcal')}
             accentColor="text-orange-500"
             barColor="bg-orange-500"
-            benefits={["Mejora la resistencia cardiovascular", "Quema alta de calorías", "Coordinación y ritmo", "Tonificación general"]}
+            benefits={t('classes.pulsoX.benefits', { returnObjects: true })}
+            t={t}
           />
 
           <ClassCard 
-            title="POWERBAND" 
+            title={t('classes.powerband.title')} 
             headerClass="gradient-card-header-powerband" 
             icon="fitness_center"
-            type="Fuerza y resistencia con bandas elásticas"
-            intensity="Media - Alta"
-            kcal="350 - 500 KCAL"
+            type={t('classes.powerband.type')}
+            intensity={t('classes.powerband.intensity')}
+            kcal={t('classes.powerband.kcal')}
             accentColor="text-pink-500"
             barColor="bg-pink-500"
-            benefits={["Tonificación muscular", "Mejora la fuerza funcional", "Trabajo completo del cuerpo", "Bajo impacto para las articulaciones"]}
+            benefits={t('classes.powerband.benefits', { returnObjects: true })}
             darkTitle={true}
+            t={t}
           />
         </div>
       </main>
@@ -228,7 +247,7 @@ function PriceCard({title, price, sub, color, priceStrike, specialOffer}) {
   )
 }
 
-function ClassCard({title, headerClass, icon, type, intensity, kcal, accentColor, barColor, benefits, darkTitle}) {
+function ClassCard({title, headerClass, icon, type, intensity, kcal, accentColor, barColor, benefits, darkTitle, t}) {
   return (
     <div className="bg-white dark:bg-zinc-900 rounded-3xl overflow-hidden border border-slate-200 dark:border-white/10 shadow-xl">
       <div className={`${headerClass} p-10 text-center relative`}>
@@ -237,13 +256,13 @@ function ClassCard({title, headerClass, icon, type, intensity, kcal, accentColor
       </div>
       <div className="p-8">
         <div className="grid grid-cols-3 gap-4 mb-8 text-center border-b border-white/5 pb-8">
-          <div><p className="text-[10px] uppercase text-slate-500">Tipo</p><p className="font-bold text-sm">{type}</p></div>
-          <div><p className="text-[10px] uppercase text-slate-500">Intensidad</p><p className="font-bold text-sm">{intensity}</p></div>
-          <div><p className="text-[10px] uppercase text-slate-500">KCAL</p><p className="font-bold text-sm">{kcal}</p></div>
+          <div><p className="text-[10px] uppercase text-slate-500">{t('classCard.type')}</p><p className="font-bold text-sm">{type}</p></div>
+          <div><p className="text-[10px] uppercase text-slate-500">{t('classCard.intensity')}</p><p className="font-bold text-sm">{intensity}</p></div>
+          <div><p className="text-[10px] uppercase text-slate-500">{t('classCard.kcal')}</p><p className="font-bold text-sm">{kcal}</p></div>
         </div>
         <div className="space-y-4 mb-10">
           <h3 className="font-display text-2xl flex items-center gap-2 text-slate-900 dark:text-white">
-            <span className={`w-1 h-6 ${barColor}`}></span> BENEFICIOS
+            <span className={`w-1 h-6 ${barColor}`}></span> {t('classCard.benefits')}
           </h3>
           <ul className="space-y-3">
             {benefits.map((b, i) => (
@@ -255,10 +274,10 @@ function ClassCard({title, headerClass, icon, type, intensity, kcal, accentColor
           </ul>
         </div>
         <div className="grid grid-cols-2 gap-4">
-          <a href="https://easy.trainingym.com/catathumzenfit/register" className={`${barColor} text-black font-bold py-4 rounded-xl block text-center`}>IN-PERSON</a>
+          <a href="https://easy.trainingym.com/catathumzenfit/register" className={`${barColor} text-black font-bold py-4 rounded-xl block text-center`}>{t('classCard.inPerson')}</a>
           <div className="relative">
-            <button className="bg-white/10 text-white font-bold py-4 rounded-xl w-full">ONLINE</button>
-            <span className="absolute -top-2 -right-2 bg-amber-400 text-black text-[10px] font-bold px-2 py-1 rounded-full">MUY PRONTO</span>
+            <button className="bg-white/10 text-white font-bold py-4 rounded-xl w-full">{t('classCard.online')}</button>
+            <span className="absolute -top-2 -right-2 bg-amber-400 text-black text-[10px] font-bold px-2 py-1 rounded-full">{t('classCard.comingSoon')}</span>
           </div>
         </div>
       </div>

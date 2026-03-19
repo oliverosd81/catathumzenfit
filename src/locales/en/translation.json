@@ -1,0 +1,89 @@
+{
+  "nav": {
+    "brand": "CATATHUM",
+    "brandHighlight": "ZENFIT",
+    "schedules": "Schedule",
+    "catalog": "Catalog",
+    "packs": "Packs",
+    "trainNow": "TRAIN NOW"
+  },
+  "hero": {
+    "title": "ZENFIT CLASS",
+    "titleHighlight": "CATALOG",
+    "description": "Discover the pack that adapts to your pace of life and energy. In-person or online, we move with you."
+  },
+  "prices": {
+    "dayPass": "Day Pass",
+    "dayPassSub": "1 Group Class,\nvalidity 30 business days",
+    "dayPassPlus": "Day Pass Plus +",
+    "dayPassPlusSub": "5 group classes,\nvalidity 30 business days",
+    "essentialPack": "Essential Pack",
+    "essentialPackSub": "Access to 2 group classes per week (8 classes per month)",
+    "evolutionPack": "Evolution Pack",
+    "evolutionPackSub": "Access to 3 group classes per week (12 classes per month)",
+    "integralPack": "Integral Pack",
+    "integralPackSub": "Access to 4 group classes per week (16 classes per month)",
+    "registration": "Registration",
+    "registrationPrice": "30.00€",
+    "registrationFree": "Free registration for a limited time"
+  },
+  "classes": {
+    "zumba": {
+      "title": "ZUMBA",
+      "type": "Latin dance cardio / choreographed fitness",
+      "intensity": "Medium - High",
+      "kcal": "400 - 550 KCAL",
+      "benefits": [
+        "Fat burning",
+        "Improves coordination",
+        "Increases cardiovascular resistance",
+        "Fun and dynamic training"
+      ]
+    },
+    "balance": {
+      "title": "BALANCE",
+      "type": "Body-mind work",
+      "intensity": "Low - Medium",
+      "kcal": "180 - 300 KCAL",
+      "benefits": [
+        "Improves flexibility",
+        "Increases balance and stability",
+        "Reduces stress",
+        "Strengthens core and improves posture"
+      ]
+    },
+    "pulsoX": {
+      "title": "PULSO X",
+      "type": "Cardio / aerobic training",
+      "intensity": "High",
+      "kcal": "450 - 600 KCAL",
+      "benefits": [
+        "Improves cardiovascular resistance",
+        "High calorie burn",
+        "Coordination and rhythm",
+        "General toning"
+      ]
+    },
+    "powerband": {
+      "title": "POWERBAND",
+      "type": "Strength and resistance with elastic bands",
+      "intensity": "Medium - High",
+      "kcal": "350 - 500 KCAL",
+      "benefits": [
+        "Muscle toning",
+        "Improves functional strength",
+        "Full body workout",
+        "Low impact on joints"
+      ]
+    }
+  },
+  "classCard": {
+    "type": "Type",
+    "intensity": "Intensity",
+    "kcal": "KCAL",
+    "benefits": "BENEFITS",
+    "inPerson": "IN-PERSON",
+    "online": "ONLINE",
+    "comingSoon": "COMING SOON"
+  }
+}

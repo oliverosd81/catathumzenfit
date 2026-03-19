@@ -1,0 +1,89 @@
+{
+  "nav": {
+    "brand": "CATATHUM",
+    "brandHighlight": "ZENFIT",
+    "schedules": "Horarios",
+    "catalog": "Catálogo",
+    "packs": "Packs",
+    "trainNow": "ENTRENAR AHORA"
+  },
+  "hero": {
+    "title": "ZENFIT CLASS",
+    "titleHighlight": "CATALOG",
+    "description": "Descubre el pack que se adapta a tu ritmo de vida y energía. In-person or online, we move with you."
+  },
+  "prices": {
+    "dayPass": "Day Pass",
+    "dayPassSub": "1 Clase colectiva,\nvalidez 30 días hábiles",
+    "dayPassPlus": "Day Pass Plus +",
+    "dayPassPlusSub": "5 clases colectivas,\nvalidez 30 días hábiles",
+    "essentialPack": "Pack Escencial",
+    "essentialPackSub": "Acceso a 2 clases colectivas a la semana (8 clases al mes)",
+    "evolutionPack": "Pack Evolución",
+    "evolutionPackSub": "Acceso a 3 clases colectivas a la semana (12 clases al mes)",
+    "integralPack": "Pack Integral",
+    "integralPackSub": "Acceso a 4 clases colectivas a la semana (16 clases al mes)",
+    "registration": "Matrícula",
+    "registrationPrice": "30,00€",
+    "registrationFree": "Matrícula gratis por tiempo limitado"
+  },
+  "classes": {
+    "zumba": {
+      "title": "ZUMBA",
+      "type": "Cardio baile latino / fitness coreografiado",
+      "intensity": "Media - Alta",
+      "kcal": "400 - 550 KCAL",
+      "benefits": [
+        "Quema de grasa",
+        "Mejora la coordinación",
+        "Aumenta la resistencia cardiovascular",
+        "Entrenamiento divertido y dinámico"
+      ]
+    },
+    "balance": {
+      "title": "BALANCE",
+      "type": "Trabajo cuerpo-mente",
+      "intensity": "Baja - Media",
+      "kcal": "180 - 300 KCAL",
+      "benefits": [
+        "Mejora la flexibilidad",
+        "Aumenta el equilibrio y la estabilidad",
+        "Reduce el estrés",
+        "Fortalece el core y mejora la postura"
+      ]
+    },
+    "pulsoX": {
+      "title": "PULSO X",
+      "type": "Cardio / entrenamiento aeróbico",
+      "intensity": "Alta",
+      "kcal": "450 - 600 KCAL",
+      "benefits": [
+        "Mejora la resistencia cardiovascular",
+        "Quema alta de calorías",
+        "Coordinación y ritmo",
+        "Tonificación general"
+      ]
+    },
+    "powerband": {
+      "title": "POWERBAND",
+      "type": "Fuerza y resistencia con bandas elásticas",
+      "intensity": "Media - Alta",
+      "kcal": "350 - 500 KCAL",
+      "benefits": [
+        "Tonificación muscular",
+        "Mejora la fuerza funcional",
+        "Trabajo completo del cuerpo",
+        "Bajo impacto para las articulaciones"
+      ]
+    }
+  },
+  "classCard": {
+    "type": "Tipo",
+    "intensity": "Intensidad",
+    "kcal": "KCAL",
+    "benefits": "BENEFICIOS",
+    "inPerson": "IN-PERSON",
+    "online": "ONLINE",
+    "comingSoon": "MUY PRONTO"
+  }
+}
