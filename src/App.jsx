@@ -5,6 +5,7 @@ import Footer from './Footer'
 function App() {
   const [darkMode, setDarkMode] = useState(true);
   const [isVertical, setIsVertical] = useState(window.innerWidth <= 768 || window.innerHeight > window.innerWidth);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     if (darkMode) {
@@ -41,12 +42,36 @@ function App() {
               </div>
               <span className="font-display text-2xl tracking-wider uppercase">CATATHUM <span className="text-primary">ZENFIT</span></span>
             </div>
+
+            {/* MENU DESKTOP */}
             <div className="hidden md:flex items-center gap-8">
               <a className="hover:text-primary transition-colors" href="https://easy.trainingym.com/catathumzenfit/booking/calendar" target='_blank'>Horarios</a>
               <a className="hover:text-primary transition-colors font-semibold" href="#">Catálogo</a>
               <a className="hover:text-primary transition-colors" href="#">Packs</a>
               <button className="bg-primary text-black px-6 py-2 rounded-full font-bold hover:scale-105 transition-transform"><a href='http://easy.trainingym.com/catathumzenfit' target="_blank" rel="noopener noreferrer">ENTRENAR AHORA</a></button>
             </div>
+
+            {/* MENU HAMBURGUESA MOBILE */}
+            <button 
+              className="md:hidden flex items-center justify-center"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            >
+              <span className="material-symbols-outlined text-2xl">menu</span>
+            </button>
+          </div>
+
+          {/* MENU MOBILE DESPLEGABLE */}
+          {mobileMenuOpen && (
+            <div className="md:hidden pb-4 border-t border-slate-200 dark:border-white/10">
+              <a className="block py-2 hover:text-primary transition-colors" href="https://easy.trainingym.com/catathumzenfit/booking/calendar" target='_blank'>Horarios</a>
+              <a className="block py-2 hover:text-primary transition-colors font-semibold" href="#">Catálogo</a>
+              <a className="block py-2 hover:text-primary transition-colors" href="#">Packs</a>
+            </div>
+          )}
+
+          {/* BOTON ENTRENAR AHORA MOBILE */}
+          <div className="md:hidden w-full py-4 border-t border-slate-200 dark:border-white/10 flex justify-center">
+            <button className="bg-primary text-black px-8 py-2 rounded-full font-bold hover:scale-105 transition-transform"><a href='http://easy.trainingym.com/catathumzenfit' target="_blank" rel="noopener noreferrer">ENTRENAR AHORA</a></button>
           </div>
         </div>
       </nav>
@@ -82,7 +107,7 @@ function App() {
           <PriceCard title="Pack Escencial" price="56,40€ / mes" sub={`Acceso a 2 clases colectivas a la semana (8 clases al mes)`} color="text-cyan-400" />
           <PriceCard title="Pack Evolución" price="66,40€ / mes" sub={`Acceso a 3 clases colectivas a la semana (12 clases al mes)`} color="text-pink-500" />
           <PriceCard title="Pack Integral" price="76,40€ / mes" sub={`Acceso a 4 clases colectivas a la semana (16 clases al mes)`} color="text-pink-500" />
-          <PriceCard title="Matrícula" price="30,00€" />
+          <PriceCard title="Matrícula" price="30,00€" priceStrike={true} specialOffer="Matrícula gratis por tiempo limitado" />
 
         </div>
 
@@ -151,11 +176,22 @@ function App() {
   )
 }
 
-function PriceCard({title, price, sub, color}) {
+function PriceCard({title, price, sub, color, priceStrike, specialOffer}) {
   return (
-    <div className="bg-white dark:bg-zinc-900/50 p-6 rounded-2xl border border-slate-200 dark:border-white/5 text-center">
+    <div className="bg-white dark:bg-zinc-900/50 p-6 rounded-2xl border border-slate-200 dark:border-white/5 text-center relative">
       <div className={`text-[10px] uppercase tracking-widest ${color} mb-2 font-bold`}>{title}</div>
-      <div className="text-3xl font-display mb-1">{price}</div>
+      {priceStrike ? (
+        <>
+          <div className="text-3xl font-display mb-1 line-through text-slate-400">{price}</div>
+          {specialOffer && (
+            <div className="bg-amber-400 text-black font-bold py-2 px-4 rounded-lg text-sm">
+              {specialOffer}
+            </div>
+          )}
+        </>
+      ) : (
+        <div className="text-3xl font-display mb-1">{price}</div>
+      )}
       <div className="text-sm text-slate-500 whitespace-pre-line">{sub}</div>
     </div>
   )
