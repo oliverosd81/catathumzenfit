@@ -4,6 +4,7 @@ import Footer from './Footer'
 
 function App() {
   const [darkMode, setDarkMode] = useState(true);
+  const [isVertical, setIsVertical] = useState(window.innerWidth <= 768 || window.innerHeight > window.innerWidth);
 
   useEffect(() => {
     if (darkMode) {
@@ -12,6 +13,21 @@ function App() {
       document.documentElement.classList.remove('dark');
     }
   }, [darkMode]);
+
+  useEffect(() => {
+    const handleResize = () => {
+      const verticalMode = window.innerWidth <= 768 || window.innerHeight > window.innerWidth;
+      setIsVertical(verticalMode);
+    };
+
+    window.addEventListener('resize', handleResize);
+    window.addEventListener('orientationchange', handleResize);
+
+    return () => {
+      window.removeEventListener('resize', handleResize);
+      window.removeEventListener('orientationchange', handleResize);
+    };
+  }, []);
 
   return (
     <div className="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-sans transition-colors duration-300 min-h-screen">
@@ -35,10 +51,24 @@ function App() {
         </div>
       </nav>
 
-      <header className="relative py-16 px-4 overflow-hidden">
+      {/* HERO SECTION */}
+      <header className={`relative py-16 px-4 overflow-hidden flex items-center justify-center ${isVertical ? 'min-h-[70vh]' : 'min-h-96'}`}>
+        <video 
+          autoPlay 
+          muted 
+          loop 
+          playsInline
+          className="absolute inset-0 w-full h-full object-cover"
+        >
+          <source 
+            src={isVertical ? "/hero_vertical.webm" : "/hero_horizontal.webm"} 
+            type="video/webm" 
+          />
+        </video>
+        <div className="absolute inset-0"></div>
         <div className="max-w-7xl mx-auto text-center relative z-10">
-          <h1 className="font-display text-6xl md:text-8xl mb-4 tracking-tight uppercase">ZENFIT CLASS <span className="text-primary">CATALOG</span></h1>
-          <p className="max-w-2xl mx-auto text-slate-600 dark:text-slate-400 text-lg">
+          <h1 className="font-display text-6xl md:text-8xl mb-4 tracking-tight uppercase text-white">ZENFIT CLASS <span className="text-primary">CATALOG</span></h1>
+          <p className="max-w-2xl mx-auto text-slate-100 dark:text-slate-200 text-lg">
             Descubre el pack que se adapta a tu ritmo de vida y energía. In-person or online, we move with you.
           </p>
         </div>
