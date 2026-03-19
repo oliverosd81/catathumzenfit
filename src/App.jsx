@@ -211,14 +211,14 @@ function ClassCard({title, headerClass, icon, type, intensity, kcal, accentColor
           <div><p className="text-[10px] uppercase text-slate-500">KCAL</p><p className="font-bold text-sm">{kcal}</p></div>
         </div>
         <div className="space-y-4 mb-10">
-          <h3 className="font-display text-2xl flex items-center gap-2">
+          <h3 className="font-display text-2xl flex items-center gap-2 text-slate-900 dark:text-white">
             <span className={`w-1 h-6 ${barColor}`}></span> BENEFICIOS
           </h3>
           <ul className="space-y-3">
             {benefits.map((b, i) => (
               <li key={i} className="flex items-center gap-3">
                 <span className={`material-symbols-outlined ${accentColor}`}>check_circle</span>
-                <span className="text-slate-300">{b}</span>
+                <span className="text-slate-700 dark:text-slate-300">{b}</span>
               </li>
             ))}
           </ul>

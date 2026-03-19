@@ -51,9 +51,12 @@ export default function Footer() {
 
         {/* Divider */}
         <div className="border-t border-white/10 pt-8 mt-8">
-          <div className="flex flex-col md:flex-row justify-between items-center">
-            <p className="text-slate-500 text-sm">© 2026 CATATHUM ZENFIT. Todos los derechos reservados.</p>
-            <div className="flex gap-4 mt-4 md:mt-0">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
+            <div className="text-center md:text-left">
+              <p className="text-slate-500 text-sm">© 2026 CATATHUM ZENFIT. Todos los derechos reservados.</p>
+              <p className="text-slate-500 text-sm mt-2">Diseñado y desarrollado por <a href="https://danidev.eu" target="_blank" rel="noopener noreferrer" className="text-primary hover:text-primary/80 transition-colors font-semibold">Daniel Eduardo Oliveros</a></p>
+            </div>
+            <div className="flex gap-4">
               <a href="https://www.instagram.com/catathumzenfit/" className="text-slate-400 hover:text-primary transition-colors" target="_blank" rel="noopener noreferrer">
                 <i className="fab fa-instagram text-xl"></i>
               </a>
