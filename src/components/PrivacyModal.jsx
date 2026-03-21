@@ -149,7 +149,7 @@ export default function PrivacyModal({ isOpen, onClose }) {
 
           <div className="border-t border-slate-200 dark:border-white/10 pt-4 mt-6">
             <p className="text-slate-500 text-xs">
-              Última actualización: Enero 2026 | CATATHUM ZENFIT - Todos los derechos reservados
+              Última actualización: Marzo 2026 | CATATHUM ZENFIT - Todos los derechos reservados
             </p>
           </div>
         </div>
