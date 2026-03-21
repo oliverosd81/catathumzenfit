@@ -2,6 +2,8 @@ import { useState, useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import './App.css'
 import Footer from './Footer'
+import CookieBanner from './components/CookieBanner'
+import PrivacyModal from './components/PrivacyModal'
 
 function App() {
   const { t, i18n } = useTranslation();
@@ -9,6 +11,7 @@ function App() {
   const [isVertical, setIsVertical] = useState(window.innerWidth <= 768 || window.innerHeight > window.innerWidth);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [videoLoaded, setVideoLoaded] = useState(false);
+  const [privacyModalOpen, setPrivacyModalOpen] = useState(false);
   const videoRef = useRef(null);
   const heroRef = useRef(null);
 
@@ -238,7 +241,9 @@ function App() {
         </div>
       </main>
 
-      <Footer />
+      <Footer onOpenPrivacy={() => setPrivacyModalOpen(true)} />
+      <CookieBanner onOpenPrivacy={() => setPrivacyModalOpen(true)} />
+      <PrivacyModal isOpen={privacyModalOpen} onClose={() => setPrivacyModalOpen(false)} />
 
       <button 
         className="fixed bottom-6 right-6 w-12 h-12 bg-white dark:bg-zinc-800 rounded-full shadow-lg border border-slate-200 dark:border-white/10 flex items-center justify-center z-50"

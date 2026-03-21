@@ -1,8 +1,8 @@
-export default function Footer() {
+export default function Footer({ onOpenPrivacy }) {
   return (
     <footer className="bg-black dark:bg-zinc-950 border-t border-slate-200 dark:border-white/10 mt-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-5 gap-8 mb-8">
           
           {/* Brand */}
           <div>
@@ -44,6 +44,18 @@ export default function Footer() {
               <li><a href="mailto:info@catathumzenfit.com" className="text-slate-400 hover:text-primary transition-colors text-sm">info@catathumzenfit.com</a></li>
               <li><a href="tel:+34681125767" className="text-slate-400 hover:text-primary transition-colors text-sm">+34 681 12 57 67</a></li>
               <li className="text-slate-400 text-sm">Carrer de Coll i Pujol, 143, 08917 Badalona, Barcelona</li>
+            </ul>
+          </div>
+
+          {/* Legal */}
+          <div>
+            <h3 className="text-white font-bold mb-4 text-sm uppercase tracking-wider">Legal</h3>
+            <ul className="space-y-2">
+              <li>
+                <button onClick={onOpenPrivacy} className="text-slate-400 hover:text-primary transition-colors text-sm">
+                  Aviso de Privacidad
+                </button>
+              </li>
             </ul>
           </div>
 
