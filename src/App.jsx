@@ -8,7 +8,9 @@ function App() {
   const [darkMode, setDarkMode] = useState(true);
   const [isVertical, setIsVertical] = useState(window.innerWidth <= 768 || window.innerHeight > window.innerWidth);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [videoLoaded, setVideoLoaded] = useState(false);
   const videoRef = useRef(null);
+  const heroRef = useRef(null);
 
   const changeLanguage = (lang) => {
     i18n.changeLanguage(lang);
@@ -38,33 +40,53 @@ function App() {
     };
   }, []);
 
-  // Intenta reproducir el video automáticamente
+  // Lazy loading del video con Intersection Observer
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && videoRef.current && !videoLoaded) {
+            const videoSrc = isVertical ? "/hero_vertical_comprimido.webm" : "/hero_horizontal_comprimido.webm";
+            const source = videoRef.current.querySelector('source');
+            if (source && !source.src) {
+              source.src = videoSrc;
+              videoRef.current.load();
+            }
+            observer.disconnect();
+          }
+        });
+      },
+      { rootMargin: '100px' }
+    );
+
+    if (heroRef.current) {
+      observer.observe(heroRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, [isVertical, videoLoaded]);
+
+  // Reproducir video cuando esté listo
   useEffect(() => {
     const playVideo = () => {
-      if (videoRef.current) {
+      if (videoRef.current && videoLoaded) {
         const playPromise = videoRef.current.play();
         if (playPromise !== undefined) {
-          playPromise.catch(error => {
-            console.warn('Autoplay fue bloqueado. El video se reproducirá cuando interactúes con la página.', error);
+          playPromise.catch(() => {
+            // Autoplay bloqueado - el usuario interactuará
           });
         }
       }
     };
 
-    // Intenta reproducir después de que el video esté listo
-    if (videoRef.current) {
-      videoRef.current.addEventListener('loadedmetadata', playVideo);
+    if (videoLoaded) {
+      playVideo();
     }
+  }, [videoLoaded, isVertical]);
 
-    // Intenta reproducir también al cambiar el modo vertical/horizontal
-    playVideo();
-
-    return () => {
-      if (videoRef.current) {
-        videoRef.current.removeEventListener('loadedmetadata', playVideo);
-      }
-    };
-  }, [isVertical]);
+  const handleVideoCanPlay = () => {
+    setVideoLoaded(true);
+  };
 
   return (
     <div className="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-sans transition-colors duration-300 min-h-screen">
@@ -121,22 +143,24 @@ function App() {
       </nav>
 
       {/* HERO SECTION */}
-      <header className={`relative py-16 px-4 overflow-hidden flex items-center justify-center ${isVertical ? 'min-h-[70vh]' : 'min-h-96'}`}>
-        <video 
+      <header ref={heroRef} className={`relative py-16 px-4 overflow-hidden flex items-center justify-center ${isVertical ? 'min-h-[70vh]' : 'min-h-96'}`}>
+        <video
           ref={videoRef}
-          autoPlay 
-          muted 
-          loop 
+          autoPlay
+          muted
+          loop
           playsInline
+          poster={isVertical ? "/hero_poster_vertical.jpg" : "/hero_poster.jpg"}
           className="absolute inset-0 w-full h-full object-cover"
-          preload="metadata"
+          preload="none"
+          onCanPlay={handleVideoCanPlay}
         >
-          <source 
-            src={isVertical ? "/hero_vertical.webm" : "/hero_horizontal.webm"} 
-            type="video/webm" 
+          <source
+            src=""
+            type="video/webm"
           />
         </video>
-        <div className="absolute inset-0"></div>
+        <div className="absolute inset-0 bg-black/40"></div>
         <div className="max-w-7xl mx-auto text-center relative z-10">
           <h1 className="font-display text-6xl md:text-8xl mb-4 tracking-tight uppercase text-white">{t('hero.title')} <span className="text-primary">{t('hero.titleHighlight')}</span></h1>
           <p className="max-w-2xl mx-auto text-slate-100 dark:text-slate-200 text-lg">
