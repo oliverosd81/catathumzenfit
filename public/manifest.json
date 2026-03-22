@@ -1,0 +1,24 @@
+{
+  "name": "Catathum Zenfit",
+  "short_name": "Zenfit",
+  "description": "Centro polivalente de baile, entrenamiento y bienestar en Badalona, cerca de Barcelona",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#D4AF37",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "/logo_1_catathumzenfit.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["fitness", "health", "lifestyle"],
+  "screenshots": [],
+  "related_applications": [],
+  "prefer_related_applications": false
+}

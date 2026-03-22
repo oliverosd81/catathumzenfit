@@ -4,6 +4,7 @@ import './App.css'
 import Footer from './Footer'
 import CookieBanner from './components/CookieBanner'
 import PrivacyModal from './components/PrivacyModal'
+import SEO from './components/SEO'
 
 function App() {
   const { t, i18n } = useTranslation();
@@ -93,7 +94,7 @@ function App() {
 
   return (
     <div className="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-sans transition-colors duration-300 min-h-screen">
-      
+      <SEO />
       <nav className="sticky top-0 z-50 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-slate-200 dark:border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-20">
