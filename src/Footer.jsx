@@ -1,9 +1,9 @@
-export default function Footer({ onOpenPrivacy }) {
+export default function Footer({ onOpenPrivacy, onOpenCookies }) {
   return (
     <footer className="bg-black dark:bg-zinc-950 border-t border-slate-200 dark:border-white/10 mt-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 md:grid-cols-5 gap-8 mb-8">
-          
+
           {/* Brand */}
           <div>
             <div className="flex items-center gap-2 mb-4">
@@ -53,7 +53,12 @@ export default function Footer({ onOpenPrivacy }) {
             <ul className="space-y-2">
               <li>
                 <button onClick={onOpenPrivacy} className="text-slate-400 hover:text-primary transition-colors text-sm">
-                  Aviso de Privacidad
+                  Política de Privacidad
+                </button>
+              </li>
+              <li>
+                <button onClick={onOpenCookies} className="text-slate-400 hover:text-primary transition-colors text-sm">
+                  Política de Cookies
                 </button>
               </li>
             </ul>

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 
-export default function CookieBanner({ onOpenPrivacy }) {
+export default function CookieBanner({ onOpenPrivacy, onOpenCookies }) {
   const [visible, setVisible] = useState(false)
   const [animateOut, setAnimateOut] = useState(false)
 
@@ -73,13 +73,20 @@ export default function CookieBanner({ onOpenPrivacy }) {
                 <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                   Utilizamos cookies para analizar el tráfico y mejorar tu experiencia en{' '}
                   <span className="text-primary font-semibold">Catathum Zenfit</span>.
-                  Puedes aceptar o rechazar las cookies de analítica.{' '}
+                  Puedes aceptar o rechazar las cookies de analítica. Consulta nuestra{' '}
                   <button
                     onClick={onOpenPrivacy}
                     className="text-primary underline underline-offset-2 hover:no-underline transition-all"
                   >
-                    Aviso de privacidad
-                  </button>
+                    Política de Privacidad
+                  </button>{' '}
+                  y{' '}
+                  <button
+                    onClick={onOpenCookies}
+                    className="text-primary underline underline-offset-2 hover:no-underline transition-all"
+                  >
+                    Política de Cookies
+                  </button>.
                 </p>
               </div>
 

@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 
-export default function PrivacyModal({ isOpen, onClose }) {
+export default function PrivacyModal({ isOpen, onClose, onOpenCookies }) {
   // Cerrar con Escape
   useEffect(() => {
     const handleEscape = (e) => {
@@ -34,7 +34,7 @@ export default function PrivacyModal({ isOpen, onClose }) {
         {/* Header */}
         <div className="sticky top-0 bg-white dark:bg-zinc-900 border-b border-slate-200 dark:border-white/10 p-6 flex justify-between items-center">
           <h2 className="font-display text-2xl text-slate-900 dark:text-white">
-            Aviso de <span className="text-primary">Privacidad</span>
+            Política de <span className="text-primary">Privacidad</span>
           </h2>
           <button
             onClick={onClose}
@@ -107,11 +107,16 @@ export default function PrivacyModal({ isOpen, onClose }) {
           </section>
 
           <section>
-            <h3 className="font-bold text-lg text-slate-900 dark:text-white mb-2">7. Cookies y tecnologías similares</h3>
+            <h3 className="font-bold text-lg text-slate-900 dark:text-white mb-2">7. Cookies</h3>
             <p>
-              Este sitio web utiliza cookies propias y de terceros para mejorar tu experiencia de navegación,
-              analizar el tráfico del sitio y mostrar contenido personalizado. Puedes configurar tus preferencias
-              de cookies a través de nuestro banner de cookies.
+              Este sitio web utiliza cookies para mejorar tu experiencia de navegación. Para información detallada sobre
+              qué cookies utilizamos, su finalidad y cómo gestionarlas, consulta nuestra{' '}
+              <button
+                onClick={onOpenCookies}
+                className="text-primary hover:underline"
+              >
+                Política de Cookies
+              </button>.
             </p>
           </section>
 
@@ -142,7 +147,7 @@ export default function PrivacyModal({ isOpen, onClose }) {
           <section>
             <h3 className="font-bold text-lg text-slate-900 dark:text-white mb-2">10. Modificaciones</h3>
             <p>
-              Nos reservamos el derecho de modificar este aviso de privacidad. Las actualizaciones se publicarán en esta página
+              Nos reservamos el derecho de modificar esta política de privacidad. Las actualizaciones se publicarán en esta página
               con la fecha de la última modificación.
             </p>
           </section>

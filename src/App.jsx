@@ -4,6 +4,7 @@ import './App.css'
 import Footer from './Footer'
 import CookieBanner from './components/CookieBanner'
 import PrivacyModal from './components/PrivacyModal'
+import CookieModal from './components/CookieModal'
 import SEO from './components/SEO'
 
 function App() {
@@ -13,6 +14,7 @@ function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [videoLoaded, setVideoLoaded] = useState(false);
   const [privacyModalOpen, setPrivacyModalOpen] = useState(false);
+  const [cookieModalOpen, setCookieModalOpen] = useState(false);
   const videoRef = useRef(null);
   const heroRef = useRef(null);
 
@@ -242,9 +244,17 @@ function App() {
         </div>
       </main>
 
-      <Footer onOpenPrivacy={() => setPrivacyModalOpen(true)} />
-      <CookieBanner onOpenPrivacy={() => setPrivacyModalOpen(true)} />
-      <PrivacyModal isOpen={privacyModalOpen} onClose={() => setPrivacyModalOpen(false)} />
+      <Footer onOpenPrivacy={() => setPrivacyModalOpen(true)} onOpenCookies={() => setCookieModalOpen(true)} />
+      <CookieBanner
+        onOpenPrivacy={() => setPrivacyModalOpen(true)}
+        onOpenCookies={() => setCookieModalOpen(true)}
+      />
+      <PrivacyModal
+        isOpen={privacyModalOpen}
+        onClose={() => setPrivacyModalOpen(false)}
+        onOpenCookies={() => { setPrivacyModalOpen(false); setCookieModalOpen(true); }}
+      />
+      <CookieModal isOpen={cookieModalOpen} onClose={() => setCookieModalOpen(false)} />
 
       <button 
         className="fixed bottom-6 right-6 w-12 h-12 bg-white dark:bg-zinc-800 rounded-full shadow-lg border border-slate-200 dark:border-white/10 flex items-center justify-center z-50"
