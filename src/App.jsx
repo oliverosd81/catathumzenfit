@@ -166,7 +166,7 @@ function App() {
             type="video/webm"
           />
         </video>
-        <div className="absolute inset-0 bg-black/40"></div>
+        <div className="absolute inset-0"></div>
         <div className="max-w-7xl mx-auto text-center relative z-10">
           <h1 className="font-display text-6xl md:text-8xl mb-4 tracking-tight uppercase text-white">{t('hero.title')} <span className="text-primary">{t('hero.titleHighlight')}</span></h1>
           <p className="max-w-2xl mx-auto text-slate-100 dark:text-slate-200 text-lg">
